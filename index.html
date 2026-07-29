@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaScale - Modern SaaS Solution</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+--bg-color: #0a0a0c;
+--card-bg: #121216;
+--border-color: rgba(255, 255, 255, 0.08);
+--text-primary: #ffffff;
+--text-secondary: #9ca3af;
+--accent-glow: rgba(59, 130, 246, 0.15);
+--primary: #3b82f6;
+--primary-hover: #2563eb;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Inter', sans-serif;
+background-color: var(--bg-color);
+color: var(--text-primary);
+line-height: 1.6;
+overflow-x: hidden;
+}
+
+/* Ambient Glow Background */
+body::before {
+content: '';
+position: absolute;
+top: -150px;
+left: 50%;
+transform: translateX(-50%);
+width: 600px;
+height: 350px;
+background: linear-gradient(135deg, rgba(59, 130, 246, 0.25), rgba(147, 51, 234, 0.15));
+filter: blur(120px);
+z-index: -1;
+border-radius: 50%;
+}
+
+/* Navigation */
+nav {
+max-width: 1200px;
+margin: 0 auto;
+padding: 24px 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.logo {
+font-weight: 700;
+font-size: 1.25rem;
+letter-spacing: -0.5px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.logo span {
+color: var(--primary);
+}
+
+.nav-links {
+display: flex;
+gap: 32px;
+list-style: none;
+}
+
+.nav-links a {
+color: var(--text-secondary);
+text-decoration: none;
+font-size: 0.9rem;
+font-weight: 500;
+transition: color 0.2s;
+}
+
+.nav-links a:hover {
+color: var(--text-primary);
+}
+
+.btn {
+background-color: var(--primary);
+color: white;
+padding: 10px 20px;
+border-radius: 8px;
+text-decoration: none;
+font-weight: 600;
+font-size: 0.875rem;
+transition: background 0.2s, transform 0.1s;
+border: none;
+cursor: pointer;
+}
+
+.btn:hover {
+background-color: var(--primary-hover);
+}
+
+.btn:active {
+transform: scale(0.98);
+}
+
+/* Hero Section */
+header {
+max-width: 1000px;
+margin: 80px auto 60px;
+text-align: center;
+padding: 0 20px;
+}
+
+.badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+background: rgba(59, 130, 246, 0.1);
+border: 1px solid rgba(59, 130, 246, 0.2);
+padding: 6px 14px;
+border-radius: 20px;
+font-size: 0.8rem;
+font-weight: 500;
+color: #60a5fa;
+margin-bottom: 24px;
+}
+
+h1 {
+font-size: clamp(2.5rem, 5vw, 4rem);
+font-weight: 700;
+letter-spacing: -1.5px;
+line-height: 1.1;
+margin-bottom: 20px;
+}
+
+h1 span {
+background: linear-gradient(to right, #ffffff, #60a5fa);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+p.subtitle {
+color: var(--text-secondary);
+font-size: 1.125rem;
+max-width: 600px;
+margin: 0 auto 36px;
+}
+
+.cta-group {
+display: flex;
+gap: 16px;
+justify-content: center;
+margin-bottom: 60px;
+}
+
+.btn-secondary {
+background: transparent;
+color: var(--text-primary);
+border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+background: rgba(255, 255, 255, 0.05);
+}
+
+/* Glassmorphism Preview Mockup */
+.preview-container {
+max-width: 900px;
+margin: 0 auto 100px;
+padding: 0 20px;
+}
+
+.browser-mockup {
+background: var(--card-bg);
+border: 1px solid var(--border-color);
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+.browser-header {
+background: rgba(0, 0, 0, 0.2);
+padding: 12px 16px;
+display: flex;
+gap: 8px;
+border-bottom: 1px solid var(--border-color);
+}
+
+.dot {
+width: 10px;
+height: 10px;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.15);
+}
+
+.browser-body {
+padding: 40px;
+background: radial-gradient(circle at center, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+min-height: 350px;
+display: flex;
+align-items: center;
+justify-content: center;
+text-align: center;
+}
+
+.abstract-graphic {
+width: 100%;
+max-width: 500px;
+height: 220px;
+background: linear-gradient(135deg, #1e293b, #0f172a);
+border: 1px solid var(--border-color);
+border-radius: 8px;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+overflow: hidden;
+}
+
+.abstract-graphic::after {
+content: '';
+position: absolute;
+width: 200px;
+height: 200px;
+background: var(--primary);
+filter: blur(80px);
+opacity: 0.3;
+}
+
+/* Features Grid */
+.features {
+max-width: 1100px;
+margin: 0 auto 100px;
+padding: 0 20px;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 24px;
+}
+
+.feature-card {
+background: var(--card-bg);
+border: 1px solid var(--border-color);
+padding: 32px;
+border-radius: 12px;
+transition: border-color 0.2s;
+}
+
+.feature-card:hover {
+border-color: rgba(59, 130, 246, 0.4);
+}
+
+.feature-icon {
+width: 40px;
+height: 40px;
+background: rgba(59, 130, 246, 0.1);
+border-radius: 8px;
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--primary);
+margin-bottom: 20px;
+font-weight: 600;
+}
+
+.feature-card h3 {
+font-size: 1.125rem;
+margin-bottom: 10px;
+letter-spacing: -0.3px;
+}
+
+.feature-card p {
+color: var(--text-secondary);
+font-size: 0.9rem;
+}
+
+/* Footer */
+footer {
+border-top: 1px solid var(--border-color);
+padding: 40px 20px;
+text-align: center;
+color: var(--text-secondary);
+font-size: 0.875rem;
+}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">Nova<span>Scale</span></div>
+<ul class="nav-links">
+<li><a href="#features">Features</a></li>
+<li><a href="#solutions">Solutions</a></li>
+<li><a href="#pricing">Pricing</a></li>
+</ul>
+<a href="#buy" class="btn">Get Template - $79</a>
+</nav>
+
+<header>
+<div class="badge">✨ V2.0 Released — Explore What's New</div>
+<h1>Scale your startup with <span>precision design</span></h1>
+<p class="subtitle">A high-conversion, developer-ready layout crafted specifically for modern software companies looking to dominate online.</p>
+<div class="cta-group">
+<a href="#buy" class="btn">Deploy Now</a>
+<a href="#preview" class="btn btn-secondary">Live Preview</a>
+</div>
+</header>
+
+<div class="preview-container">
+<div class="browser-mockup">
+<div class="browser-header">
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+<div class="browser-body">
+<div class="abstract-graphic">
+<span style="z-index: 2; font-weight: 600; color: #93c5fd; letter-spacing: 1px;">HIGH PERFORMANCE INTERFACE</span>
+</div>
+</div>
+</div>
+</div>
+
+<section class="features">
+<div class="feature-card">
+<div class="feature-icon">01</div>
+<h3>Lightning Fast</h3>
+<p>Optimized clean markup with zero bloat, ensuring instant page-load speeds and maximum SEO performance.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">02</div>
+<h3>Glassmorphism UI</h3>
+<p>Modern dark-mode aesthetic utilizing subtle gradients, soft borders, and deep visual contrast.</p>
+</div>
+<div class="feature-card">
+<div class="feature-icon">03</div>
+<h3>Fully Responsive</h3>
+<p>Fluid typography and layouts designed to adapt seamlessly across mobile screens, tablets, and desktops.</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 NovaScale Templates. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
